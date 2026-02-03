@@ -1,0 +1,81 @@
+:root{
+  --bg1: #ffd8e1;
+  --bg2: #ffeef8;
+  --card: #fff;
+  --accent: #ff4974;
+  --muted: #666;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card{
+  background:var(--card);
+  padding:2.5rem 2rem;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  text-align:center;
+  max-width:520px;
+  width:90%;
+}
+h1{margin:0 0 0.5rem;font-size:1.6rem;color:var(--accent)}
+p{color:var(--muted);margin:0 0 1.4rem}
+.heart-btn{
+  --size:110px;
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  border:0;
+  background:radial-gradient(circle at 30% 30%, #fff 0%, #ffd9e7 40%), linear-gradient(180deg,#ff7aa9,#ff4974);
+  color:white;
+  font-size:1.8rem;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,73,116,0.25);
+  transform:translateY(0);
+  transition:transform 160ms ease, box-shadow 160ms ease;
+}
+.heart-btn:active{transform:translateY(3px);box-shadow:0 4px 12px rgba(0,0,0,0.12)}
+.photo-wrap{margin-top:1rem}
+.photo-wrap img{max-width:100%;border-radius:12px;display:block;margin:0 auto}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 220ms ease}
+.modal[aria-hidden="false"]{pointer-events:auto;opacity:1}
+.modal-content{background:white;padding:1.6rem;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.12);min-width:260px}
+.modal-content #modal-text.sad{font-size:2.2rem;transform:scale(1.12);transition:transform 180ms ease}
+.actions{display:flex;gap:0.6rem;justify-content:center;margin-top:0.8rem}
+.btn{padding:0.6rem 1rem;border-radius:8px;border:0;cursor:pointer}
+.btn.yes{background:linear-gradient(180deg,#ff7aa9,#ff4974);color:white}
+.btn.no{background:#f0f0f0;color:#333}
+
+/* floating hearts */
+#hearts{position:fixed;pointer-events:none;inset:0;overflow:hidden}
+.heart{
+  position:absolute;
+  font-size:20px;
+  transform:translateY(0) scale(1);
+  animation:floatUp linear forwards;
+  opacity:0.95;
+}
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg);opacity:1}
+  to{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+
+/* confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.celebration{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 300ms ease;z-index:10000}
+.celebration[aria-hidden="false"]{opacity:1}
+.celebration h2{margin:0;font-size:2.6rem;color:var(--accent);text-shadow:0 6px 18px rgba(255,73,116,0.18)}
+
+/* small screens */
+@media (max-width:420px){
+  .heart-btn{--size:88px;font-size:1.4rem}
+  .card{padding:1.6rem}
+}

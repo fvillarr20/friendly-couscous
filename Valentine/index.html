@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Will you be my valentime?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+    Personalize: Replace [Her Name] below, edit the intro text, and add a photo at `assets/photo.jpg` if you want.
+  -->
+
+  <main class="card" role="main">
+    <h1 id="title">To my love, <span id="recipient">Janeth</span> 💖</h1>
+    <p id="intro">Will you be my valentime?</p>
+
+    <!-- Optional photo: drop an image at assets/photo.jpg -->
+    <div id="photoWrap" class="photo-wrap" aria-hidden="true">
+      <img id="photo" alt="Us together" src="assets/photo.jpg">
+    </div>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <p id="modal-text">Will you be my valentime?</p>
+      <div class="actions">
+        <button id="yesBtn" class="btn yes">Yes</button>
+        <button id="noBtn" class="btn no">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hearts" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="celebration" class="celebration" aria-hidden="true">
+    <h2 id="celebration-text">Yay!</h2>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
